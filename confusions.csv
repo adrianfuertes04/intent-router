@@ -1,0 +1,11 @@
+actual,predicted,count
+top_up_failed,top_up_reverted,5
+balance_not_updated_after_bank_transfer,pending_transfer,4
+card_acceptance,card_not_working,4
+balance_not_updated_after_bank_transfer,transfer_not_received_by_recipient,4
+pending_top_up,top_up_failed,4
+unable_to_verify_identity,verify_my_identity,4
+fiat_currency_support,exchange_via_app,4
+why_verify_identity,unable_to_verify_identity,4
+change_pin,get_physical_card,4
+card_arrival,card_delivery_estimate,3
