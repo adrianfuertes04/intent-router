@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intent Router • Review workspace</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <strong
+          ><svg width="35" height="35" viewBox="0 0 36 36">
+            <rect width="36" height="36" rx="10" fill="#6048e9" />
+            <path
+              d="M7 18H14Q18 18 18 14V12Q18 8 23 8H28M14 18Q18 18 18 22V24Q18 28 23 28H28"
+              fill="none"
+              stroke="white"
+              stroke-width="3"
+            />
+            <circle cx="8" cy="18" r="3" fill="white" />
+            <circle cx="27" cy="8" r="3" fill="white" />
+            <circle cx="27" cy="28" r="3" fill="white" /></svg
+          >Intent Router</strong
+        >
+        <nav>
+          <button class="active" id="desk">Inbox</button
+          ><button id="policyTab">Model report</button>
+        </nav>
+        <a href="/docs">API docs ↗</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="row lead">
+        <div>
+          <p>SUPPORT OPERATIONS &nbsp; / &nbsp; BANKING77</p>
+          <h1 id="title">Routing inbox</h1>
+        </div>
+        <div class="tools">
+          <button id="download">↓ &nbsp; Export decisions</button>
+          <button class="primary" id="add">＋ &nbsp; Add tickets</button>
+        </div>
+      </div>
+      <div class="policy">
+        <div>
+          <label for="target">Accuracy target</label>
+          <select id="target"></select>
+        </div>
+        <div><span>Test accuracy</span><b id="acc"></b></div>
+        <div><span>Auto-routed</span><b id="cov"></b></div>
+        <div><span>Margin cutoff</span><b id="gap"></b></div>
+        <div id="curve"></div>
+      </div>
+      <div id="workspace">
+        <aside>
+          <div class="row">
+            <h2>Tickets <em id="count"></em></h2>
+            <select id="filter" aria-label="Filter tickets">
+              <option>All</option>
+              <option>Review</option>
+              <option>Auto</option>
+              <option>Resolved</option>
+            </select>
+          </div>
+          <div id="list"></div>
+        </aside>
+        <section id="detail"><p>Scoring the sample tickets…</p></section>
+      </div>
+      <section id="report" hidden></section>
+      <footer>
+        Sample inbox · Decisions stay in this tab until exported. Model
+        statistics use the official test split.
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <form id="form">
+        <h2>Batch classification</h2>
+        <p>
+          One English ticket per line · Up to 64 per batch. Use fictional
+          examples without personal information.
+        </p>
+        <textarea
+          id="input"
+          required
+          aria-label="New tickets"
+          placeholder="My card is missing"
+        ></textarea>
+        <p id="validation" role="alert"></p>
+        <div class="row">
+          <button id="cancel" type="button">Cancel</button
+          ><button class="primary" id="submit">Analyze tickets →</button>
+        </div>
+      </form>
+    </dialog>
+    <div role="alert" id="err" hidden></div>
+  </body>
+</html>
